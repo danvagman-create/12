@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>אי האקסטרים</title>
+<meta name="claude:search" content="משחק ספורט אקסטרים תלת־ממדי בגוף שלישי, בסגנון אי פתוח. הולכים חופשי בין חוף בשקיעה, הר מושלג, פארק עירוני ומתחם ספורט, ומתחילים פעילות ליד שלט. שנים עשר ענפים: גלישת גלים, סנובורד, סקי, סקייטבורד, BMX, אופני הרים, כדורסל, כדורגל, חץ וקשת, ריצת 100 מטר, שחייה וקיאקים. יש שיאים, מדליות, בגדים וציוד שנפתחים וטורניר של חמישה ענפים. מתאים למקלדת ולמגע. 3D sports game, surfing, snowboarding, skateboarding.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07272f">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view" tabindex="-1" aria-label="תצוגת המשחק"></canvas>
+<div id="ui">
+  <div id="hud" hidden></div>
+  <div id="touch" hidden></div>
+  <div id="screen"></div>
+  <div id="cover" class="on boot" role="status" aria-live="polite">
+    <div class="cover-in">
+      <h1 class="cover-title">אי האקסטרים</h1>
+      <p class="cover-label" id="cover-label">טוענים את המשחק</p>
+      <div class="cover-bar"><i id="cover-bar"></i></div>
+    </div>
+  </div>
+</div>
+<noscript><p class="fatal">המשחק צריך JavaScript כדי לרוץ.</p></noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

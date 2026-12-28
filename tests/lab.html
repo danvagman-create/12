@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="he"><head><meta charset="utf-8"><title>מעבדה</title><style>
+@font-face{font-family:Karantina;font-weight:700;src:url(../fonts/karantina-latin-700-normal.woff2)}
+html,body{margin:0;height:100%;background:#000}canvas{width:100%;height:100%;display:block}</style></head><body><canvas id="c"></canvas><script type="module">
+import * as THREE from '../vendor/three.min.js';
+import { Engine } from '../src/core/engine.js';
+import { Character } from '../src/human/character.js';
+import * as RIG from '../src/human/rig.js';
+await document.fonts.load('700 20px Karantina', '7');
+Object.assign(window, { THREE, Character, RIG });
+const e = new Engine(document.getElementById('c'));
+e.manual = true;
+window.eng = e;
+window.DAY = { sunDir: [-0.55, 0.62, 0.5], sunColor: '#fff1dc', sunIntensity: 4.2, zenith: '#1f5da8', mid: '#5b9ad6', horizon: '#cfe3f1', skyGlow: '#ffe2b0', glowIntensity: 0.6, cover: 0.52, cirrus: 0.5, cloudLit: '#fffaf2', cloudDark: '#7d8da3', ground: '#6b7355', density: 0.0012, falloff: 0.012, glow: '#ffdca8', farColor: '#c9dcea', nearColor: '#8fb4d6', cloudShadow: 0 };
+window.floor = (name) => { const pg = new THREE.PlaneGeometry(120, 120); pg.rotateX(-Math.PI / 2); const uv = pg.attributes.uv; for (let k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) * 120, uv.getY(k) * 120); const gr = new THREE.Mesh(pg, e.tex.material(name)); gr.receiveShadow = true; e.scene.add(gr); };
+window.view = (p, t, fov = 40) => { e.camera.fov = fov; e.camera.position.set(...p); e.camera.lookAt(...t); e.camera.updateProjectionMatrix(); e.camera.updateMatrixWorld(); };
+window.shot = () => { e.render(0.016); const px = new Uint8Array(4); e.gl.readPixels(0, 0, 1, 1, e.gl.RGBA, e.gl.UNSIGNED_BYTE, px); };
+window.ready = true;
+</script></body></html>
